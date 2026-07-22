@@ -2,7 +2,7 @@
 
 System-wide ad and tracker blocking via AdGuard DNS, toggled from a single batch file for windows. Zero dependencies. One file. Run as administrator.
 
-## Why dns-adguard-windows?
+## ❔ Why dns-adguard-windows?
 
 This is a thin opinionated wrapper around `netsh` and `ipconfig` — the Windows built-in commands for network interface configuration and DNS cache management. It does not invent new primitives; it codifies a repeatable toggle pattern into a single executable. The value is in what you stop needing to do manually every time:
 
@@ -16,7 +16,9 @@ This is a thin opinionated wrapper around `netsh` and `ipconfig` — the Windows
 
 - **Single-file distribution.** No installer, no PowerShell execution policy negotiation, no package manager dependency. One `.bat` file, copy to any Windows machine, run as admin.
 
-## Requirements
+<br>
+
+## 📋 Requirements
 
 | Requirement  | Details                            |
 | ------------ | ---------------------------------- |
@@ -25,7 +27,9 @@ This is a thin opinionated wrapper around `netsh` and `ipconfig` — the Windows
 | Runtime      | `cmd.exe` (default Windows shell)  |
 | Dependencies | None — built-in `netsh`, `ipconfig` only |
 
-## Install
+<br>
+
+## 📥 Install
 
 Download `dns-adguard-windows.bat` to any location. No installation step.
 
@@ -33,13 +37,16 @@ Download `dns-adguard-windows.bat` to any location. No installation step.
 Right-click → Run as administrator
 ```
 
-## Quick Start
+<br>
+
+## 🚀 Quick Start
 
 ```
   ================================================
-            Dns AdGuard Windows
+            DNS AdGuard Windows
   ================================================
 
+   Repository: github.com/damartripamungkas/dns-adguard-windows 
    Interface : Wi-Fi
    DNS       : 94.140.14.14  /  94.140.15.15
 
@@ -56,7 +63,9 @@ Right-click → Run as administrator
 
 Enable on first run, disable to revert. The interface auto-detects and the DNS cache flushes on every mutation.
 
-## Configuration
+<br>
+
+## ⚙️ Configuration
 
 Edit the variables at the top of the script:
 
@@ -84,7 +93,9 @@ set IFNAME=Wi-Fi
 | Quad9       | `9.9.9.9`        | `149.112.112.112`|
 | OpenDNS     | `208.67.222.222` | `208.67.220.220`|
 
-## How It Works
+<br>
+
+## 💡 How It Works
 
 ### Enable Flow
 
@@ -121,7 +132,9 @@ DNS reverts to network default
 
 **Enable** writes static DNS entries to the target interface, overriding DHCP. All system DNS traffic is routed through AdGuard's filtering resolvers. **Disable** restores DHCP mode, allowing the network's DHCP server to assign resolvers. Both paths flush the local DNS cache to ensure immediate cutover — no waiting for TTL expiry.
 
-## Interface Detection
+<br>
+
+## 🔌 Interface Detection
 
 The script runs `netsh interface show interface` at startup and selects the first interface with `Connected` status. The interface name is extracted from the fourth column of the output:
 
@@ -149,7 +162,9 @@ Verify available interfaces with:
 netsh interface show interface
 ```
 
-## Menu Reference
+<br>
+
+## 📖 Menu Reference
 
 | Option | Command Executed                             | Side Effects          |
 | ------ | -------------------------------------------- | --------------------- |
@@ -168,7 +183,9 @@ netsh interface show interface
 | Set secondary DNS | `netsh interface ip add dns "IFNAME" DNS2 index=2`                 | Adds fallback resolver at index 2   |
 | Revert to DHCP    | `netsh interface ip set dns "IFNAME" dhcp`                         | Restores DHCP-assigned resolvers    |
 
-## Troubleshooting
+<br>
+
+## 🧩 Troubleshooting
 
 ### Script closes immediately on launch
 
@@ -196,7 +213,9 @@ The script was not run as Administrator. See the admin prompt section above.
 
 Some enterprise endpoint protection suites block `netsh` and `ipconfig` execution from batch scripts. Whitelist the script path or run from a trusted `cmd.exe` session.
 
-## Technical Notes
+<br>
+
+## 🖊️ Technical Notes
 
 - **IPv4 only.** The script uses `netsh interface ip` commands. For IPv6 support, add corresponding `netsh interface ipv6 set dns` / `netsh interface ipv6 add dns` commands.
 - **Persistent changes.** DNS modifications written via `netsh interface ip set dns` persist across reboots. They are stored in the interface configuration, not applied transiently.
@@ -204,6 +223,8 @@ Some enterprise endpoint protection suites block `netsh` and `ipconfig` executio
 - **Single elevation.** The script checks `net session` once at launch to verify admin privileges. All subsequent `netsh` commands execute within the elevated session.
 - **Encoding.** Save the `.bat` file as ANSI. UTF-8 with BOM corrupts the `@echo off` directive and produces invisible character errors.
 
-## License
+<br>
+
+## 📜 License
 
 MIT
