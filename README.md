@@ -27,7 +27,7 @@ This is a thin opinionated wrapper around `netsh` and `ipconfig` — the Windows
 
 ## Install
 
-Download `dns-toggle.bat` to any location. No installation step.
+Download `dns-adguard-windows.bat` to any location. No installation step.
 
 ```
 Right-click → Run as administrator
